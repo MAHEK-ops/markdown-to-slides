@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Markdown to Slides</title>
+    <link rel="StyleSheet" href="styles.css">
+    </link>
+</head>
+
+<body>
+    <header>
+        <h1>Markdown -> Slides</h1>
+    </header>
+
+    <main class="container">
+        <textarea id="markdownInput" placeholder="Write Markdown here...."></textarea>
+        <div class="preview">
+            <div id="content" class="slide"></div>
+            <div class="nav">
+                <button id="prev"></button>
+                <button id="next"></button>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script>
+        const textarea = document.getElementById("markdownInput");
+        const content = document.getElementById("content");
+        const prevBtn = document.getElementById("prev");
+        const nextBtn = document.getElementById("next");
+
+        let slides = [];
+        let currentSlide = 0;
+
+        const renderSlide = () => {
+            if (slides.length===0){
+                content.innerHTML=""
+                return;
+            }
+            content.innerHTML=marked.parse(slides[currentSlide]);
+        }
+
+
+
+        textarea.addEventListener("input", () => {
+            const markdown = textarea.value;
+
+            slides = markdown.split("\n---\n");
+            currentSlide=0;
+            renderSlide();
+
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentSlide < slides.length -1 ){
+                currentSlide++;
+                renderSlide();
+            }
+        });
+
+        prevBtn.addEventListener("click", () => {
+            if (currentSlide >0){
+                currentSlide--;
+                renderSlide();
+            }
+        })
+
+
+
+
+    </script>
+</body>
+
+</html>

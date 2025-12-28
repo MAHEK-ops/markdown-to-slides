@@ -1,0 +1,139 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  height: 100vh;
+  overflow: hidden;
+}
+
+header {
+  padding: 12px 24px;
+  border-bottom: 1px solid #1f2933;
+}
+
+header h1 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #8b949e;
+}
+
+.container {
+  display: flex;
+  height: calc(100vh - 48px);
+}
+
+textarea {
+  width: 50%;
+  height: 100%;
+  background: #212224;
+  color: #c9d1d9;
+  border: none;
+  border-right: 1px solid #1f2933;
+  padding: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.preview {
+  position: relative;
+  width: 50%;
+  background: radial-gradient(
+    circle at center,
+    #263d43 0%,
+    #204440 60%,
+    #1a3a38 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+
+.slide {
+  width: 90%;
+  max-width: 800px;
+  min-height: 360px;
+  padding: 48px;
+  border-radius: 5px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  background: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+
+.slide h1 {
+  font-size: 56px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.slide h2 {
+  font-size: 40px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.slide p {
+  font-size: 18px;
+  color: #cbd5e1;
+}
+
+.slide ul {
+  margin-top: 20px;
+}
+
+.slide li {
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+
+.slide hr {
+  display: none;
+}
+
+
+.nav {
+  position: absolute;
+  bottom: 24px;
+  display: flex;
+  gap: 16px;
+}
+
+.nav button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.1);
+}
+
+.nav button:active {
+  transform: scale(0.95);
+}
